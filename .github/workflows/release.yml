@@ -1,0 +1,83 @@
+# GenPath - Desenvolvido por Evandro Santos
+name: Executáveis
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "*.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: GenPath-Windows.exe, mode: --onefile }
+          - { os: ubuntu-22.04, name: GenPath-Linux, mode: --onefile }
+          - { os: macos-latest, name: GenPath-macOS-AppleSilicon.zip, mode: --onedir }
+          - { os: macos-15-intel, name: GenPath-macOS-Intel.zip, mode: --onedir }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bibliotecas do Qt (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 \
+            libxcb-keysyms1 libxcb-image0 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libdbus-1-3
+      - run: pip install -r requirements.txt pyinstaller==6.11.1
+      - run: python -m unittest discover -s tests -v
+      - name: Gerar o executável
+        run: |
+          sep=":"; [ "$RUNNER_OS" = "Windows" ] && sep=";"
+          pyinstaller --noconfirm --windowed ${{ matrix.mode }} --name GenPath --paths src \
+            --add-data "data${sep}data" --add-data "assets${sep}assets" main.py
+      - name: Testar o executável
+        env:
+          QT_QPA_PLATFORM: ${{ runner.os == 'Linux' && 'offscreen' || '' }}
+        run: |
+          case "$RUNNER_OS" in
+            Windows) ./dist/GenPath.exe --selftest ;;
+            macOS)   ./dist/GenPath.app/Contents/MacOS/GenPath --selftest ;;
+            *)       ./dist/GenPath --selftest ;;
+          esac
+      - name: Nomear o pacote
+        run: |
+          mkdir pacote
+          case "$RUNNER_OS" in
+            Windows) cp dist/GenPath.exe "pacote/${{ matrix.name }}" ;;
+            macOS)   ditto -c -k --keepParent dist/GenPath.app "pacote/${{ matrix.name }}" ;;
+            *)       cp dist/GenPath "pacote/${{ matrix.name }}" ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: pacote/*
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: pacotes
+          merge-multiple: true
+      - name: Publicar a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(grep -oP '__version__ = "\K[^"]+' src/genpath/__init__.py)"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" \
+            --title "GenPath $tag" --notes "Desenvolvido por Evandro Santos. Instruções de uso no README."
+          gh release upload "$tag" pacotes/* --clobber
