@@ -1,0 +1,9 @@
+# Ambiente e caches
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+
+# Saídas geradas (podem conter dados de amostras e caminhos locais)
+logs/
+output/

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Ícone DNA GenPath">
+  <defs>
+    <linearGradient id="strandBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B3A6B"/>
+      <stop offset="100%" stop-color="#274D7E"/>
+    </linearGradient>
+    <linearGradient id="strandGray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B0BEC5"/>
+      <stop offset="100%" stop-color="#90A4AE"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="256" height="256" rx="28" fill="#FFFFFF"/>
+
+  <path d="M70 24 C130 62, 130 194, 70 232" fill="none" stroke="url(#strandBlue)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M186 24 C126 62, 126 194, 186 232" fill="none" stroke="url(#strandBlue)" stroke-width="14" stroke-linecap="round"/>
+
+  <g stroke="url(#strandGray)" stroke-width="8" stroke-linecap="round">
+    <line x1="88" y1="44" x2="168" y2="44"/>
+    <line x1="82" y1="72" x2="174" y2="72"/>
+    <line x1="76" y1="100" x2="180" y2="100"/>
+    <line x1="72" y1="128" x2="184" y2="128"/>
+    <line x1="76" y1="156" x2="180" y2="156"/>
+    <line x1="82" y1="184" x2="174" y2="184"/>
+    <line x1="88" y1="212" x2="168" y2="212"/>
+  </g>
+</svg>
