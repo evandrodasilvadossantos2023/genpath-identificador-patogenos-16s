@@ -1,6 +1,8 @@
+# GenPath - Desenvolvido por Evandro Santos
 import argparse
 from pathlib import Path
 
+from genpath import CREDITS
 from genpath.core.alignment import GlobalAligner
 from genpath.data.repository import LocalFastaRepository, RepositoryError
 from genpath.paths import DEFAULT_DATABASE
@@ -13,7 +15,7 @@ def construir_parser() -> argparse.ArgumentParser:
     """Configura parser de argumentos da CLI."""
     parser = argparse.ArgumentParser(
         prog="genpath",
-        description="GenPath: Identificador de Patógenos via 16S rRNA",
+        description=f"GenPath: Identificador de Patógenos via 16S rRNA. {CREDITS}.",
     )
     parser.add_argument(
         "--input",
@@ -50,6 +52,7 @@ def run_cli(argv: list[str] | None = None) -> int:
         gerador = PdfReportGenerator()
         caminho_pdf = gerador.generate(resultado, args.report)
 
+        print(f"GenPath - {CREDITS}")
         print("Diagnóstico concluído com sucesso.")
         print(f"Classificação: {resultado.classification}")
         print(f"Patógeno mais provável: {resultado.genus} {resultado.species}")

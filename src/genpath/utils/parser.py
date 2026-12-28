@@ -1,3 +1,4 @@
+# GenPath - Desenvolvido por Evandro Santos
 from io import StringIO
 from pathlib import Path
 

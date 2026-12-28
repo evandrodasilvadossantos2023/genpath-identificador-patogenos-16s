@@ -1,3 +1,4 @@
+# GenPath - Desenvolvido por Evandro Santos
 from dataclasses import dataclass
 
 from genpath.service.diagnosis_service import DiagnosticResult

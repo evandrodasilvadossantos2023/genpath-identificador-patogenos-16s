@@ -1,3 +1,4 @@
+# GenPath - Desenvolvido por Evandro Santos
 import logging
 
 from PyQt6.QtWidgets import QApplication
@@ -18,7 +19,7 @@ def run_gui() -> int:
 
 def _configure_logging() -> None:
     """Configura log de erros da GUI em arquivo local."""
-    LOG_DIR.mkdir(exist_ok=True)
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
     logging.basicConfig(
         filename=str(LOG_DIR / "genpath_gui.log"),
         encoding="utf-8",

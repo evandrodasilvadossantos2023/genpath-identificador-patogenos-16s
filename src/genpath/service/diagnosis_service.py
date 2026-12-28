@@ -1,3 +1,4 @@
+# GenPath - Desenvolvido por Evandro Santos
 from dataclasses import dataclass
 
 from genpath.core.alignment import AlignmentResult, GlobalAligner

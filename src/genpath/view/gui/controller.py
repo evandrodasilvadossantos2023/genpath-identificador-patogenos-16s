@@ -1,3 +1,4 @@
+# GenPath - Desenvolvido por Evandro Santos
 from pathlib import Path
 
 from genpath.core.alignment import GlobalAligner

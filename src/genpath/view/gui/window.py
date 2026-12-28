@@ -1,3 +1,4 @@
+# GenPath - Desenvolvido por Evandro Santos
 import logging
 
 from PyQt6.QtCore import QObject, Qt, QThread, pyqtSignal
@@ -22,7 +23,8 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from genpath.paths import DEFAULT_DATABASE, ICON_PATH, PROJECT_ROOT
+from genpath import CREDITS
+from genpath.paths import DEFAULT_DATABASE, ICON_PATH, OUTPUT_DIR
 from genpath.service.report import ReportGenerationError
 from genpath.view.gui.controller import GenPathGuiController
 from genpath.view.gui.model import DiagnosticViewModel, confidence_color
@@ -87,7 +89,7 @@ class GenPathMainWindow(QMainWindow):
 
     def __init__(self) -> None:
         super().__init__()
-        self.setWindowTitle("GenPath - Identificador de Patógenos via 16S rRNA")
+        self.setWindowTitle(f"GenPath - Identificador de Patógenos via 16S rRNA | {CREDITS}")
         self.resize(1320, 817)
         if ICON_PATH.exists():
             self.setWindowIcon(QIcon(str(ICON_PATH)))
@@ -121,7 +123,10 @@ class GenPathMainWindow(QMainWindow):
         splitter.addWidget(self._build_reports_panel())
         splitter.setSizes([420, 450, 450])
 
-        root_layout.addWidget(splitter)
+        root_layout.addWidget(splitter, 1)
+        credits = QLabel(CREDITS)
+        credits.setAlignment(Qt.AlignmentFlag.AlignRight)
+        root_layout.addWidget(credits)
         self.setCentralWidget(container)
 
     def _build_import_validation_panel(self) -> QWidget:
@@ -364,8 +369,8 @@ class GenPathMainWindow(QMainWindow):
             self._show_error("Realize uma análise antes de exportar o laudo.")
             return
 
-        default_name = PROJECT_ROOT / "output" / "laudo_gui_genpath.pdf"
-        default_name.parent.mkdir(exist_ok=True)
+        default_name = OUTPUT_DIR / "laudo_gui_genpath.pdf"
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
         output_file, _ = QFileDialog.getSaveFileName(
             self,
             "Salvar laudo em PDF",

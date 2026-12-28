@@ -1,8 +1,10 @@
+# GenPath - Desenvolvido por Evandro Santos
 from pathlib import Path
 import hashlib
 
 from fpdf import FPDF
 
+from genpath import CREDITS
 from genpath.service.diagnosis_service import DiagnosticResult
 
 
@@ -20,6 +22,7 @@ class PdfReportGenerator:
             destino.parent.mkdir(parents=True, exist_ok=True)
 
             pdf = FPDF()
+            pdf.set_author(CREDITS.removeprefix("Desenvolvido por "))
             pdf.add_page()
             pdf.set_auto_page_break(auto=True, margin=15)
 
@@ -55,6 +58,8 @@ class PdfReportGenerator:
             pdf.ln(4)
             pdf.set_font("Helvetica", "I", 10)
             pdf.cell(0, 7, f"Código de verificação (SHA-256): {codigo}", new_x="LMARGIN", new_y="NEXT")
+
+            pdf.cell(0, 7, f"Software GenPath - {CREDITS}", new_x="LMARGIN", new_y="NEXT")
 
             pdf.output(str(destino))
             return str(destino)

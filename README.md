@@ -1,10 +1,27 @@
 # GenPath — Identificador de Patógenos via 16S rRNA
 
+**Desenvolvido por Evandro Santos.**
+
 Aplicação em Python que compara uma sequência de DNA bacteriano (gene **16S rRNA**) com um banco local de referências, classifica o resultado conforme limiares de identidade e gera um laudo em PDF. Pode ser usada por **interface gráfica (PyQt6)** ou por **linha de comando**.
 
 > ⚠️ **Aviso:** software educacional e de demonstração. Não é validado para uso clínico e não substitui métodos laboratoriais, curadoria de bancos de referência nem avaliação profissional.
 
 ![Interface gráfica do GenPath](docs/screenshot.png)
+
+---
+
+## Download
+
+Programa pronto, sem instalar Python — em [**Releases**](https://github.com/evandrodasilvadossantos2023/genpath-identificador-patogenos-16s/releases/latest):
+
+| Sistema | Arquivo | Como abrir |
+|---|---|---|
+| Windows 10/11 (64 bits) | `GenPath-Windows.exe` | Duplo clique. Se o SmartScreen avisar: **Mais informações → Executar assim mesmo** |
+| Linux (64 bits, glibc 2.35+) | `GenPath-Linux` | `chmod +x GenPath-Linux && ./GenPath-Linux` |
+| macOS (Apple Silicon) | `GenPath-macOS-AppleSilicon.zip` | Descompacte e abra `GenPath.app` com botão direito → **Abrir** |
+| macOS (Intel) | `GenPath-macOS-Intel.zip` | Idem |
+
+Os executáveis não têm assinatura digital, por isso o sistema pode pedir confirmação na primeira vez (no macOS recente: **Ajustes do Sistema → Privacidade e Segurança → Abrir Mesmo Assim**). Eles abrem a interface gráfica; a linha de comando é usada a partir do código-fonte. Laudos e logs são salvos na pasta `GenPath` dentro da sua pasta de usuário.
 
 ---
 
@@ -47,7 +64,7 @@ Aplicação em Python que compara uma sequência de DNA bacteriano (gene **16S r
 
 ## 3. Instalação
 
-**Requisito:** Python 3.10 ou superior.
+**Requisito:** Python 3.10 a 3.13.
 
 Windows (PowerShell):
 
@@ -67,6 +84,7 @@ pip install -r requirements.txt
 
 | Dependência | Uso no projeto |
 |---|---|
+| `numpy` | Exigido pelo alinhador do Biopython |
 | `biopython` | Leitura de FASTA e alinhamento (`PairwiseAligner`) |
 | `fpdf2` | Geração do laudo em PDF |
 | `PyQt6` | Interface gráfica |
@@ -328,6 +346,12 @@ python -m unittest discover -s tests -v
 
 Cobrem: fragmento parcial sem penalidade nas pontas, gap interno reduzindo a identidade, identificação da amostra de exemplo, rejeição de sequência curta, cobertura baixa, empate entre espécies, leitura de FASTA colado, múltiplos registros, geração do PDF e códigos de saída da CLI. A interface gráfica não tem testes automatizados.
 
+### Geração dos executáveis
+
+O arquivo `.github/workflows/release.yml` usa o PyInstaller no GitHub Actions para gerar os quatro pacotes. Cada um é testado com `--selftest` (abre a janela, analisa a amostra e gera o PDF) antes de ser publicado. A publicação acontece quando há envio para a `main`; o número da versão vem de `__version__`, em `src/genpath/__init__.py`.
+
+---
+
 ## 10. Limitações conhecidas
 
 - Bases ambíguas da IUPAC (`N`, `R`, `Y` etc.), comuns em sequenciamento Sanger, são rejeitadas.
@@ -348,3 +372,11 @@ Cobrem: fragmento parcial sem penalidade nas pontas, gap interno reduzindo a ide
 | "Há N sequências na entrada" | Separe o arquivo em uma sequência por vez |
 | Resultado inconclusivo | A espécie pode não estar no banco, ou a orientação/qualidade da leitura é inadequada |
 | Erro na interface | Consulte `logs/genpath_gui.log` |
+
+---
+
+## Autor
+
+**Evandro Santos** — desenvolvedor do GenPath.
+
+© 2026 Evandro Santos.
