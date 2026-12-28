@@ -59,25 +59,12 @@ jobs:
             macOS)   ditto -c -k --keepParent dist/GenPath.app "pacote/${{ matrix.name }}" ;;
             *)       cp dist/GenPath "pacote/${{ matrix.name }}" ;;
           esac
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.name }}
-          path: pacote/*
-
-  release:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          path: pacotes
-          merge-multiple: true
-      - name: Publicar a release
+      - name: Publicar na página de Releases
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="v$(grep -oP '__version__ = "\K[^"]+' src/genpath/__init__.py)"
+          tag="v$(sed -n 's/^__version__ = "\([^"]*\)".*/\1/p' src/genpath/__init__.py)"
           gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" \
-            --title "GenPath $tag" --notes "Desenvolvido por Evandro Santos. Instruções de uso no README."
-          gh release upload "$tag" pacotes/* --clobber
+            --title "GenPath $tag" --notes "Desenvolvido por Evandro Santos. Instruções de uso no README." \
+            || gh release view "$tag" >/dev/null
+          gh release upload "$tag" "pacote/${{ matrix.name }}" --clobber
