@@ -380,3 +380,7 @@ O arquivo `.github/workflows/release.yml` usa o PyInstaller no GitHub Actions pa
 **Evandro Santos** — desenvolvedor do GenPath.
 
 © 2026 Evandro Santos.
+
+## Licença
+
+Código distribuído sob a [licença MIT](LICENSE). Os executáveis incluem o PyQt6, licenciado sob a GPL v3, e por isso a redistribuição deles também segue os termos da GPL v3.
