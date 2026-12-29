@@ -1,7 +1,5 @@
 # GenPath — Identificador de Patógenos via 16S rRNA
 
-**Desenvolvido por Evandro Santos.**
-
 Aplicação em Python que compara uma sequência de DNA bacteriano (gene **16S rRNA**) com um banco local de referências, classifica o resultado conforme limiares de identidade e gera um laudo em PDF. Pode ser usada por **interface gráfica (PyQt6)** ou por **linha de comando**.
 
 > ⚠️ **Aviso:** software educacional e de demonstração. Não é validado para uso clínico e não substitui métodos laboratoriais, curadoria de bancos de referência nem avaliação profissional.
