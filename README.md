@@ -16,7 +16,7 @@ Aplicação em Python que compara uma sequência de DNA bacteriano (gene **16S r
 
 ## Download
 
-Programa pronto, sem instalar Python — em [**Releases**](https://github.com/evandrosantos-cods/genpath-identificador-patogenos-16s/releases/latest):
+Programa pronto, sem instalar Python — em [**Releases**](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/releases/latest):
 
 | Sistema | Arquivo | Como abrir |
 |---|---|---|
