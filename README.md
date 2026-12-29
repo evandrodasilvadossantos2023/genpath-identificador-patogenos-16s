@@ -1,5 +1,11 @@
 # GenPath — Identificador de Patógenos via 16S rRNA
 
+![Python 3.10–3.13](https://img.shields.io/badge/Python-3.10%E2%80%933.13-3776AB?logo=python&logoColor=white)
+![PyQt6](https://img.shields.io/badge/Interface-PyQt6-41CD52)
+![Versão 1.0](https://img.shields.io/badge/vers%C3%A3o-1.0-d5333b)
+![Finalidade acadêmica](https://img.shields.io/badge/finalidade-acad%C3%AAmica-6e7781)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25729685-1682D4)](https://doi.org/10.5281/zenodo.25729685)
+
 Aplicação em Python que compara uma sequência de DNA bacteriano (gene **16S rRNA**) com um banco local de referências, classifica o resultado conforme limiares de identidade e gera um laudo em PDF. Pode ser usada por **interface gráfica (PyQt6)** ou por **linha de comando**.
 
 > ⚠️ **Aviso:** software educacional e de demonstração. Não é validado para uso clínico e não substitui métodos laboratoriais, curadoria de bancos de referência nem avaliação profissional.
