@@ -2,10 +2,18 @@
 
 # GenPath — Identificador de Patógenos via 16S rRNA
 
-![Python 3.10–3.13](https://img.shields.io/badge/Python-3.10%E2%80%933.13-3776AB?logo=python&logoColor=white)
-![PyQt6](https://img.shields.io/badge/Interface-PyQt6-41CD52)
-![Versão 1.0](https://img.shields.io/badge/vers%C3%A3o-1.0-d5333b)
-![Finalidade acadêmica](https://img.shields.io/badge/finalidade-acad%C3%AAmica-6e7781)
+[![Python](https://img.shields.io/badge/Python%203.10%E2%80%933.13-3776AB?logo=python&logoColor=white)](https://www.python.org)
+[![PyQt6](https://img.shields.io/badge/PyQt6-41CD52?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt/)
+[![Biopython](https://img.shields.io/badge/Biopython-3776AB?logo=python&logoColor=white)](https://biopython.org)
+[![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](https://numpy.org)
+[![fpdf2](https://img.shields.io/badge/fpdf2-B30B00?logo=adobeacrobatreader&logoColor=white)](https://py-pdf.github.io/fpdf2/)
+
+[![Versão](https://img.shields.io/github/v/release/evandrosantos-codes/genpath-identificador-patogenos-16s?label=vers%C3%A3o&color=d5333b)](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/evandrosantos-codes/genpath-identificador-patogenos-16s/total?label=downloads&color=2ea44f)](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/releases)
+[![Compilação](https://img.shields.io/github/actions/workflow/status/evandrosantos-codes/genpath-identificador-patogenos-16s/release.yml?label=compila%C3%A7%C3%A3o)](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/actions/workflows/release.yml)
+[![Última atualização](https://img.shields.io/github/last-commit/evandrosantos-codes/genpath-identificador-patogenos-16s?label=atualizado)](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/commits/main)
+[![Licença](https://img.shields.io/github/license/evandrosantos-codes/genpath-identificador-patogenos-16s?label=licen%C3%A7a)](LICENSE)
+[![Finalidade acadêmica](https://img.shields.io/badge/finalidade-acad%C3%AAmica-6e7781)](#10-limitações-conhecidas)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25729685-1682D4)](https://doi.org/10.5281/zenodo.25729685)
 
 Aplicação em Python que compara uma sequência de DNA bacteriano (gene **16S rRNA**) com um banco local de referências, classifica o resultado conforme limiares de identidade e gera um laudo em PDF. Pode ser usada por **interface gráfica (PyQt6)** ou por **linha de comando**.
