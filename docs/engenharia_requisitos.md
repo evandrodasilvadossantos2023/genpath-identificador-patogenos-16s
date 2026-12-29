@@ -1,3 +1,5 @@
+<div align="justify">
+
 # Engenharia de Requisitos — GenPath
 
 ## 1. Escopo
@@ -44,3 +46,5 @@ O GenPath é um sistema de bioinformática para diagnóstico molecular baseado e
 3. Sistema compara a sequência contra banco de referência.
 4. Sistema aplica classificação taxonômica.
 5. Sistema gera laudo PDF.
+
+</div>

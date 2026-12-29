@@ -1,3 +1,5 @@
+<div align="justify">
+
 # GenPath — Identificador de Patógenos via 16S rRNA
 
 ![Python 3.10–3.13](https://img.shields.io/badge/Python-3.10%E2%80%933.13-3776AB?logo=python&logoColor=white)
@@ -388,3 +390,5 @@ O arquivo `.github/workflows/release.yml` usa o PyInstaller no GitHub Actions pa
 ## Licença
 
 Código distribuído sob a [licença MIT](LICENSE). Os executáveis incluem o PyQt6, licenciado sob a GPL v3, e por isso a redistribuição deles também segue os termos da GPL v3.
+
+</div>

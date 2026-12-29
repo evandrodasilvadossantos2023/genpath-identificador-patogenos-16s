@@ -1,3 +1,5 @@
+<div align="justify">
+
 # Requisitos de Design e Usabilidade (GUI) — GenPath
 
 ## 1. Requisitos GUI
@@ -44,3 +46,5 @@ A lógica bioinformática permanece isolada no Core/Service/Data.
 ```bash
 python main.py --gui
 ```
+
+</div>
