@@ -56,4 +56,3 @@ class GenPathGuiController:
     def history(self) -> list[HistoryItem]:
         """Retorna histórico dos últimos diagnósticos."""
         return list(self._history)
-

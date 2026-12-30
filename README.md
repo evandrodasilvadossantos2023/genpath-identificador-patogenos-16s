@@ -1,83 +1,85 @@
 <div align="justify">
 
-# GenPath — Identificador de Patógenos via 16S rRNA
+# GenPath — Pathogen Identifier via 16S rRNA
 
+**English** | [Português](README.pt-BR.md)
+
+[![Academic use](https://img.shields.io/badge/use-academic-6e7781)](#10-known-limitations)
 [![Biopython](https://img.shields.io/badge/Biopython-3776AB?logo=python&logoColor=white)](https://biopython.org)
-[![Compilação](https://img.shields.io/github/actions/workflow/status/evandrosantos-codes/genpath-identificador-patogenos-16s/release.yml?label=compila%C3%A7%C3%A3o)](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/actions/workflows/release.yml)
+[![Build](https://img.shields.io/github/actions/workflow/status/evandrosantos-codes/genpath-identificador-patogenos-16s/release.yml?label=build)](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/actions/workflows/release.yml)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25729685-1682D4)](https://doi.org/10.5281/zenodo.25729685)
 [![Downloads](https://img.shields.io/github/downloads/evandrosantos-codes/genpath-identificador-patogenos-16s/total?label=downloads&color=2ea44f)](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/releases)
-[![Finalidade acadêmica](https://img.shields.io/badge/finalidade-acad%C3%AAmica-6e7781)](#10-limitações-conhecidas)
 [![fpdf2](https://img.shields.io/badge/fpdf2-B30B00?logo=adobeacrobatreader&logoColor=white)](https://py-pdf.github.io/fpdf2/)
-[![Licença: direitos reservados](https://img.shields.io/badge/licen%C3%A7a-direitos%20reservados-lightgrey)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/evandrosantos-codes/genpath-identificador-patogenos-16s?label=updated)](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/commits/main)
+[![License: all rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](LICENSE)
 [![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](https://numpy.org)
-[![PyQt6](https://img.shields.io/badge/PyQt6-41CD52?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt/)
+[![PySide6](https://img.shields.io/badge/PySide6-41CD52?logo=qt&logoColor=white)](https://doc.qt.io/qtforpython-6/)
 [![Python](https://img.shields.io/badge/Python%203.10%E2%80%933.13-3776AB?logo=python&logoColor=white)](https://www.python.org)
-[![Última atualização](https://img.shields.io/github/last-commit/evandrosantos-codes/genpath-identificador-patogenos-16s?label=atualizado)](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/commits/main)
-[![Versão](https://img.shields.io/github/v/release/evandrosantos-codes/genpath-identificador-patogenos-16s?label=vers%C3%A3o&color=d5333b)](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/releases/latest)
+[![Release](https://img.shields.io/github/v/release/evandrosantos-codes/genpath-identificador-patogenos-16s?label=release&color=d5333b)](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/releases/latest)
+[![Tests](https://img.shields.io/github/actions/workflow/status/evandrosantos-codes/genpath-identificador-patogenos-16s/tests.yml?label=tests)](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/actions/workflows/tests.yml)
+A Python application that compares a bacterial DNA sequence (**16S rRNA** gene) against a local reference database, classifies the result by identity thresholds and produces a PDF report. It can be used through a **graphical interface (PySide6)** or the **command line**.
 
-Aplicação em Python que compara uma sequência de DNA bacteriano (gene **16S rRNA**) com um banco local de referências, classifica o resultado conforme limiares de identidade e gera um laudo em PDF. Pode ser usada por **interface gráfica (PyQt6)** ou por **linha de comando**.
+> ⚠️ **Warning:** educational and demonstration software. It is not validated for clinical use and does not replace laboratory methods, curated reference databases or professional assessment. The interface, messages and reports are in Portuguese.
 
-> ⚠️ **Aviso:** software educacional e de demonstração. Não é validado para uso clínico e não substitui métodos laboratoriais, curadoria de bancos de referência nem avaliação profissional.
-
-![Interface gráfica do GenPath](docs/screenshot.png)
+![GenPath graphical interface](docs/screenshot.png)
 
 ---
 
 ## Download
 
-Programa pronto, sem instalar Python — em [**Releases**](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/releases/latest):
+Ready-to-run program, no Python needed — in [**Releases**](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/releases/latest):
 
-| Sistema | Arquivo | Como abrir |
+| System | File | How to open |
 |---|---|---|
-| Windows 10/11 (64 bits) | `GenPath-Windows.exe` | Duplo clique. Se o SmartScreen avisar: **Mais informações → Executar assim mesmo** |
-| Linux (64 bits, glibc 2.35+) | `GenPath-Linux` | `chmod +x GenPath-Linux && ./GenPath-Linux` |
-| macOS (Apple Silicon) | `GenPath-macOS-AppleSilicon.zip` | Descompacte e abra `GenPath.app` com botão direito → **Abrir** |
-| macOS (Intel) | `GenPath-macOS-Intel.zip` | Idem |
+| Windows 10/11 (64-bit) | `GenPath-Windows.exe` | Double click. If SmartScreen warns: **More info → Run anyway** |
+| Linux (64-bit, glibc 2.35+) | `GenPath-Linux` | `chmod +x GenPath-Linux && ./GenPath-Linux` |
+| macOS (Apple Silicon) | `GenPath-macOS-AppleSilicon.zip` | Unzip and open `GenPath.app` with right click → **Open** |
+| macOS (Intel) | `GenPath-macOS-Intel.zip` | Same |
 
-Os executáveis não têm assinatura digital, por isso o sistema pode pedir confirmação na primeira vez (no macOS recente: **Ajustes do Sistema → Privacidade e Segurança → Abrir Mesmo Assim**). Eles abrem a interface gráfica; a linha de comando é usada a partir do código-fonte. Laudos e logs são salvos na pasta `GenPath` dentro da sua pasta de usuário.
-
----
-
-## Sumário
-
-1. [Conceitos básicos](#1-conceitos-básicos)
-2. [Funcionalidades](#2-funcionalidades)
-3. [Instalação](#3-instalação)
-4. [Como usar](#4-como-usar)
-5. [Como a análise funciona](#5-como-a-análise-funciona)
-6. [Arquitetura](#6-arquitetura)
-7. [Explicação do código, arquivo por arquivo](#7-explicação-do-código-arquivo-por-arquivo)
-8. [Banco de referência](#8-banco-de-referência)
-9. [Testes](#9-testes)
-10. [Limitações conhecidas](#10-limitações-conhecidas)
-11. [Solução de problemas](#11-solução-de-problemas)
+The executables are not digitally signed, so the system may ask for confirmation the first time (on recent macOS: **System Settings → Privacy & Security → Open Anyway**). They open the graphical interface; the command line is used from the source code. Reports and logs are saved in the `GenPath` folder inside your user folder.
 
 ---
 
-## 1. Conceitos básicos
+## Contents
 
-- **16S rRNA:** gene presente em todas as bactérias, com regiões muito conservadas intercaladas por regiões variáveis. Essa combinação permite usá-lo como marcador taxonômico.
-- **FASTA:** formato de texto em que cada sequência começa com uma linha de cabeçalho (`>identificador descrição`) seguida das bases.
-- **Alinhamento:** processo de posicionar duas sequências lado a lado, inserindo *gaps* (`-`) quando necessário, para maximizar uma pontuação de semelhança.
-- **Identidade:** percentual de posições iguais na região alinhada.
-- **Cobertura:** quanto da menor sequência foi de fato pareado com a outra.
+1. [Basic concepts](#1-basic-concepts)
+2. [Features](#2-features)
+3. [Installation](#3-installation)
+4. [Usage](#4-usage)
+5. [How the analysis works](#5-how-the-analysis-works)
+6. [Architecture](#6-architecture)
+7. [The code, file by file](#7-the-code-file-by-file)
+8. [Reference database](#8-reference-database)
+9. [Tests](#9-tests)
+10. [Known limitations](#10-known-limitations)
+11. [Troubleshooting](#11-troubleshooting)
 
-## 2. Funcionalidades
+---
 
-- Leitura de arquivos `.fasta`, `.fa`, `.fna` e `.txt`, ou colagem manual da sequência (com ou sem cabeçalho FASTA).
-- Validação das bases (apenas `A`, `T`, `C`, `G`), com destaque em vermelho das inválidas na interface.
-- Alinhamento semiglobal contra todas as referências do banco.
-- Cálculo de identidade, cobertura, score e E-value aproximado.
-- Classificação taxonômica, com resultado **inconclusivo** quando a evidência é insuficiente.
-- Visualização do alinhamento completo, base a base.
-- Exportação de laudo em PDF com código de verificação.
-- Histórico dos 10 últimos diagnósticos (apenas durante a sessão).
-- Temas claro e escuro; importação por arrastar e soltar.
-- Análise em *thread* separada, para a janela não travar.
+## 1. Basic concepts
 
-## 3. Instalação
+- **16S rRNA:** a gene present in all bacteria, with highly conserved regions interleaved with variable ones. That combination makes it a useful taxonomic marker.
+- **FASTA:** a text format in which each sequence starts with a header line (`>identifier description`) followed by the bases.
+- **Alignment:** placing two sequences side by side, inserting *gaps* (`-`) where needed, to maximize a similarity score.
+- **Identity:** percentage of equal positions in the aligned region.
+- **Coverage:** how much of the shorter sequence was actually paired with the other.
 
-**Requisito:** Python 3.10 a 3.13.
+## 2. Features
+
+- Reads `.fasta`, `.fa`, `.fna` and `.txt` files, or a pasted sequence (with or without a FASTA header).
+- Base validation (only `A`, `T`, `C`, `G`), with invalid ones highlighted in red in the interface.
+- Semiglobal alignment against every reference in the database.
+- Identity, coverage, score and approximate E-value.
+- Taxonomic classification, **inconclusive** when the evidence is insufficient.
+- Full base-by-base alignment view.
+- PDF report export with a verification code.
+- History of the last 10 diagnoses (current session only).
+- Light and dark themes; drag-and-drop import.
+- Analysis in a separate thread, so the window does not freeze.
+
+## 3. Installation
+
+**Requirement:** Python 3.10 to 3.13.
 
 Windows (PowerShell):
 
@@ -87,7 +89,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Linux ou macOS:
+Linux or macOS:
 
 ```bash
 python3 -m venv .venv
@@ -95,52 +97,52 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-| Dependência | Uso no projeto |
+| Dependency | Use in the project |
 |---|---|
-| `numpy` | Exigido pelo alinhador do Biopython |
-| `biopython` | Leitura de FASTA e alinhamento (`PairwiseAligner`) |
-| `fpdf2` | Geração do laudo em PDF |
-| `PyQt6` | Interface gráfica |
+| `numpy` | Required by Biopython's aligner |
+| `biopython` | FASTA reading and alignment (`PairwiseAligner`) |
+| `fpdf2` | PDF report |
+| `PySide6` | Graphical interface |
 
-## 4. Como usar
+## 4. Usage
 
-### 4.1 Interface gráfica
+### 4.1 Graphical interface
 
 ```bash
 python main.py
 ```
 
-ou `python main.py --gui`.
+or `python main.py --gui`.
 
-1. Clique em **Selecionar arquivo**, arraste o arquivo para a área pontilhada ou cole a sequência no visualizador.
-2. Clique em **Analisar**. O que é analisado é sempre o texto exibido no visualizador.
-3. Confira o medidor de identidade, o alinhamento e o resumo pré-laudo.
-4. Clique em **Exportar laudo PDF**.
+1. Click **Selecionar arquivo** (select file), drag the file onto the dotted area or paste the sequence into the viewer.
+2. Click **Analisar** (analyze). What gets analyzed is always the text shown in the viewer.
+3. Check the identity meter, the alignment and the preliminary summary.
+4. Click **Exportar laudo PDF** (export PDF report).
 
-A janela tem três painéis: **A** (importação e validação), **B** (análise comparativa) e **C** (relatório e histórico).
+The window has three panels: **A** (import and validation), **B** (comparative analysis) and **C** (report and history).
 
-Cores do medidor:
+Meter colors:
 
-| Cor | Condição |
+| Color | Condition |
 |---|---|
-| Verde | identidade > 97% |
-| Amarelo | identidade entre 95% e 97% |
-| Vermelho | identidade < 95% ou resultado inconclusivo |
+| Green | identity > 97% |
+| Yellow | identity between 95% and 97% |
+| Red | identity < 95% or inconclusive result |
 
-### 4.2 Linha de comando
+### 4.2 Command line
 
 ```bash
 python main.py --input data/sample_input.fasta --report output/laudo.pdf
 ```
 
-| Opção | Obrigatória | Padrão | Descrição |
+| Option | Required | Default | Description |
 |---|---|---|---|
-| `--input` | sim | — | Arquivo com a sequência a analisar |
-| `--db` | não | `data/reference.fasta` do projeto | Banco FASTA de referência |
-| `--report` | não | `output/laudo_genpath.pdf` | PDF de saída |
-| `--cli` | não | — | Indica explicitamente o modo de linha de comando |
+| `--input` | yes | — | File with the sequence to analyze |
+| `--db` | no | the project's `data/reference.fasta` | Reference FASTA database |
+| `--report` | no | `output/laudo_genpath.pdf` | Output PDF |
+| `--cli` | no | — | Explicitly selects command-line mode |
 
-Saída para o exemplo incluído:
+Output for the included sample (messages are in Portuguese):
 
 ```text
 Diagnóstico concluído com sucesso.
@@ -151,117 +153,117 @@ Cobertura: 100.00%
 Laudo gerado em: output/laudo.pdf
 ```
 
-Códigos de saída (úteis em scripts):
+Exit codes (useful in scripts):
 
-| Código | Significado |
+| Code | Meaning |
 |---|---|
-| 0 | Sucesso |
-| 1 | Sequência ou arquivo de entrada inválido |
-| 2 | Problema no banco de referência (também usado para argumentos inválidos) |
-| 3 | Falha ao gerar o PDF |
-| 99 | Erro inesperado |
+| 0 | Success |
+| 1 | Invalid sequence or input file |
+| 2 | Problem with the reference database (also used for invalid arguments) |
+| 3 | PDF generation failed |
+| 99 | Unexpected error |
 
-## 5. Como a análise funciona
+## 5. How the analysis works
 
 ```text
-entrada ──► extração ──► validação ──► alinhamento com cada referência
-                                                   │
-        laudo PDF ◄── classificação ◄── escolha da melhor referência
+input ──► extraction ──► validation ──► alignment against each reference
+                                                    │
+        PDF report ◄── classification ◄── choice of the best reference
 ```
 
-### 5.1 Extração e validação
+### 5.1 Extraction and validation
 
-O texto é lido em UTF-8 (com ou sem BOM). Se começar com `>`, é interpretado como FASTA e só a sequência é aproveitada. Mais de um registro na mesma entrada gera erro, para que nenhuma amostra seja ignorada silenciosamente. Espaços e quebras de linha são removidos e as letras passam para maiúsculas. Qualquer caractere diferente de `A`, `T`, `C`, `G` é rejeitado. Sequências com menos de **100 bases** não são analisadas.
+The text is read as UTF-8 (with or without BOM). If it starts with `>`, it is treated as FASTA and only the sequence is used. More than one record in the same input is an error, so no sample is silently ignored. Spaces and line breaks are removed and letters are uppercased. Any character other than `A`, `T`, `C`, `G` is rejected. Sequences shorter than **100 bases** are not analyzed.
 
-### 5.2 Alinhamento semiglobal
+### 5.2 Semiglobal alignment
 
-Usa o `PairwiseAligner` do Biopython (modo global com gaps terminais gratuitos):
+Uses Biopython's `PairwiseAligner` (global mode with free end gaps):
 
-| Parâmetro | Valor |
+| Parameter | Value |
 |---|---|
-| Match | +2,0 |
-| Mismatch | −1,0 |
-| Abertura de gap | −5,0 |
-| Extensão de gap | −0,5 |
-| Gaps nas pontas | 0,0 |
+| Match | +2.0 |
+| Mismatch | −1.0 |
+| Gap opening | −5.0 |
+| Gap extension | −0.5 |
+| End gaps | 0.0 |
 
-Os gaps nas pontas não são penalizados porque uma leitura de sequenciamento costuma cobrir apenas parte do gene. Sem isso, um fragmento correto seria punido pelos trechos que não sequenciou. Gaps **internos** continuam penalizados.
+End gaps are not penalized because a sequencing read usually covers only part of the gene. Otherwise a correct fragment would be punished for the stretches it did not sequence. **Internal** gaps are still penalized.
 
-Quando há vários alinhamentos com a mesma pontuação, é usado o primeiro.
+When several alignments have the same score, the first one is used.
 
-### 5.3 Métricas
+### 5.3 Metrics
 
-**Identidade**, calculada na região sobreposta (da primeira à última coluna com bases nas duas sequências):
-
-```text
-identidade = colunas iguais / colunas da região × 100
-```
-
-Gaps internos contam como diferença; gaps das pontas ficam fora.
-
-**Cobertura:**
+**Identity**, computed over the overlapping region (from the first to the last column with bases in both sequences):
 
 ```text
-cobertura = colunas com bases nas duas sequências / tamanho da menor sequência × 100
+identity = equal columns / columns in the region × 100
 ```
 
-A cobertura impede que um pequeno trecho coincidente seja tratado como identificação.
+Internal gaps count as differences; end gaps are left out.
 
-**E-value aproximado** (fórmula de Karlin-Altschul com constantes fixas):
+**Coverage:**
 
 ```text
-E = K · m · n · e^(−λ · S)     com K = 0,041 e λ = 0,267
+coverage = columns with bases in both sequences / length of the shorter sequence × 100
 ```
 
-`m` e `n` são os tamanhos das sequências e `S` é o score. É um indicador heurístico: **não** é comparável ao E-value do BLAST, pois as constantes não são calibradas para este esquema de pontuação nem para o tamanho do banco.
+Coverage prevents a small matching stretch from being treated as an identification.
 
-### 5.4 Escolha da referência
+**Approximate E-value** (Karlin-Altschul formula with fixed constants):
 
-As referências são ordenadas por: (1) ter cobertura mínima de 80%; (2) maior identidade; (3) maior score.
+```text
+E = K · m · n · e^(−λ · S)     with K = 0.041 and λ = 0.267
+```
 
-### 5.5 Classificação
+`m` and `n` are the sequence lengths and `S` is the score. It is a heuristic indicator: it is **not** comparable to BLAST's E-value, since the constants are not calibrated for this scoring scheme or database size.
 
-As regras são avaliadas nesta ordem:
+### 5.4 Choosing the reference
 
-| Condição | Classificação |
+References are ordered by: (1) having at least 80% coverage; (2) highest identity; (3) highest score.
+
+### 5.5 Classification
+
+Rules are evaluated in this order:
+
+| Condition | Classification |
 |---|---|
-| Cobertura < 80% | Inconclusivo (cobertura insuficiente) |
-| Duas ou mais espécies empatadas em identidade e score | Inconclusivo (empate entre espécies) |
-| Identidade ≥ 99% | Espécie confirmada |
-| 97% ≤ identidade < 99% | Espécie provável |
-| 95% ≤ identidade < 97% | Gênero provável |
-| Identidade < 95% | Gênero inconclusivo |
+| Coverage < 80% | Inconclusive (insufficient coverage) |
+| Two or more species tied in identity and score | Inconclusive (tie between species) |
+| Identity ≥ 99% | Confirmed species |
+| 97% ≤ identity < 99% | Probable species |
+| 95% ≤ identity < 97% | Probable genus |
+| Identity < 95% | Inconclusive genus |
 
-Nos casos inconclusivos, o nome exibido é apenas o da referência **mais próxima**, não uma identificação.
+In inconclusive cases, the name shown is only that of the **closest** reference, not an identification.
 
-### 5.6 Laudo PDF
+### 5.6 PDF report
 
-Contém classificação, gênero, espécie, identidade, cobertura, E-value, score, registro de referência, nota de uso e um **código de verificação**: os 16 primeiros caracteres do SHA-256 dos resultados. O mesmo resultado gera o mesmo código. Ele serve para conferência e **não é uma assinatura digital**: não autentica o autor nem protege o arquivo contra alterações.
+Contains classification, genus, species, identity, coverage, E-value, score, reference record, usage note and a **verification code**: the first 16 characters of the SHA-256 of the results. The same result produces the same code. It is meant for checking and is **not a digital signature**: it neither authenticates the author nor protects the file against changes.
 
-## 6. Arquitetura
+## 6. Architecture
 
-O projeto é organizado em camadas; a lógica de bioinformática não depende da interface.
+The project is layered; the bioinformatics logic does not depend on the interface.
 
 ```text
 .
-├── main.py                     # Ponto de entrada (GUI ou CLI)
+├── main.py                     # Entry point (GUI or CLI)
 ├── requirements.txt
-├── assets/dna_icon.svg         # Ícone da janela
+├── assets/dna_icon.svg         # Window icon
 ├── data/
-│   ├── reference.fasta         # Banco de referência
-│   └── sample_input.fasta      # Amostra de exemplo
-├── docs/                       # Requisitos e captura de tela
-├── tests/test_genpath.py       # Testes automatizados
+│   ├── reference.fasta         # Reference database
+│   └── sample_input.fasta      # Sample input
+├── docs/                       # Requirements and screenshot
+├── tests/test_genpath.py       # Automated tests
 └── src/genpath/
-    ├── paths.py                # Caminhos padrão
-    ├── core/alignment.py       # Alinhamento e métricas
-    ├── data/repository.py      # Acesso ao banco
+    ├── paths.py                # Default paths
+    ├── core/alignment.py       # Alignment and metrics
+    ├── data/repository.py      # Database access
     ├── service/
-    │   ├── diagnosis_service.py  # Regras de classificação
-    │   └── report.py             # Laudo PDF
-    ├── utils/parser.py         # Leitura e validação
+    │   ├── diagnosis_service.py  # Classification rules
+    │   └── report.py             # PDF report
+    ├── utils/parser.py         # Reading and validation
     └── view/
-        ├── cli.py              # Linha de comando
+        ├── cli.py              # Command line
         └── gui/                # Interface (MVC)
             ├── app.py
             ├── window.py       # View
@@ -275,129 +277,131 @@ view (cli / gui) ──► service ──► core
                         └──────► data ──► utils
 ```
 
-## 7. Explicação do código, arquivo por arquivo
+## 7. The code, file by file
+
+Identifiers in the code are partly in Portuguese and are kept as they are.
 
 ### `main.py`
-Adiciona `src/` ao caminho de importação e decide o modo: sem argumentos ou com `--gui`, abre a interface; caso contrário, repassa os argumentos à CLI. `--gui` junto com `--cli` é recusado. As importações são feitas dentro de cada ramo, então a CLI não carrega o PyQt6.
+Adds `src/` to the import path and picks the mode: with no arguments or with `--gui` it opens the interface; otherwise it passes the arguments to the CLI. `--gui` together with `--cli` is refused. Imports are done inside each branch, so the CLI does not load PySide6.
 
 ### `paths.py`
-Define `PROJECT_ROOT`, `DEFAULT_DATABASE`, `ICON_PATH` e `LOG_DIR` a partir da localização do próprio arquivo. Assim o programa encontra o banco mesmo quando executado de outra pasta.
+Defines `PROJECT_ROOT`, `DEFAULT_DATABASE`, `ICON_PATH` and `LOG_DIR` from the file's own location, so the program finds the database even when run from another folder.
 
 ### `utils/parser.py`
-- `SequenceParsingError`: erro de entrada, com mensagem para o usuário.
-- `validar_sequencia_dna(sequencia)`: normaliza e rejeita sequência vazia ou com bases inválidas (listando quais).
-- `detectar_bases_invalidas(sequencia)`: devolve os índices inválidos, usados para o destaque visual.
-- `extrair_sequencia(conteudo)`: aceita texto puro ou FASTA de um registro.
-- `carregar_sequencia_bruta(caminho)`: lê o arquivo sem validar, para a interface mostrar o que há de errado.
-- `carregar_sequencia_paciente(caminho)`: lê **e** valida.
+- `SequenceParsingError`: input error, with a message for the user.
+- `validar_sequencia_dna(sequencia)`: normalizes and rejects an empty sequence or one with invalid bases (listing them).
+- `detectar_bases_invalidas(sequencia)`: returns the invalid positions, used for highlighting.
+- `extrair_sequencia(conteudo)`: accepts plain text or single-record FASTA.
+- `carregar_sequencia_bruta(caminho)`: reads the file without validating, so the interface can show what is wrong.
+- `carregar_sequencia_paciente(caminho)`: reads **and** validates.
 
 ### `data/repository.py`
-- `ReferenceSequence`: dado imutável com identificador, gênero, espécie e sequência.
-- `SequenceRepository`: classe abstrata com o método `get_references()`. Outra fonte de dados (banco SQL, API) pode ser criada implementando essa interface, sem mudar o diagnóstico.
-- `LocalFastaRepository`: lê o FASTA, extrai gênero e espécie do cabeçalho e valida cada sequência.
-- `RepositoryError`: arquivo ausente, vazio ou com sequência inválida.
+- `ReferenceSequence`: immutable record with identifier, genus, species and sequence.
+- `SequenceRepository`: abstract class with `get_references()`. Another data source (SQL database, API) can implement it without changing the diagnosis.
+- `LocalFastaRepository`: reads the FASTA, extracts genus and species from the header and validates each sequence.
+- `RepositoryError`: missing or empty file, or invalid sequence.
 
 ### `core/alignment.py`
-- `AlignmentResult`: score, identidade, cobertura, E-value, número de colunas e as três linhas do alinhamento.
-- `GlobalAligner`: configura o `PairwiseAligner`; `align(a, b)` devolve um `AlignmentResult`.
-- `_calcular_metricas`: identidade e cobertura conforme a seção 5.3.
-- `_calcular_evalue_aproximado`: fórmula heurística.
+- `AlignmentResult`: score, identity, coverage, E-value, number of columns and the three alignment lines.
+- `GlobalAligner`: configures `PairwiseAligner`; `align(a, b)` returns an `AlignmentResult`.
+- `_calcular_metricas`: identity and coverage as in section 5.3.
+- `_calcular_evalue_aproximado`: heuristic formula.
 
 ### `service/diagnosis_service.py`
-- Constantes `MIN_SEQUENCE_LENGTH` (100) e `MIN_COVERAGE_PERCENT` (80).
-- `DiagnosisService.diagnosticar(sequencia)`: verifica o tamanho mínimo, alinha contra todas as referências, escolhe a melhor, detecta empates e classifica. Recebe o repositório e o alinhador no construtor (injeção de dependência), o que facilita testes.
-- `_classificar_identidade`: limiares da seção 5.5.
-- `DiagnosticResult`: resultado consolidado consumido pela CLI, pela GUI e pelo PDF.
+- Constants `MIN_SEQUENCE_LENGTH` (100) and `MIN_COVERAGE_PERCENT` (80).
+- `DiagnosisService.diagnosticar(sequencia)`: checks the minimum length, aligns against all references, picks the best, detects ties and classifies. The repository and aligner are injected through the constructor, which eases testing.
+- `_classificar_identidade`: thresholds from section 5.5.
+- `DiagnosticResult`: consolidated result used by the CLI, the GUI and the PDF.
 
 ### `service/report.py`
-`PdfReportGenerator.generate(resultado, caminho)` cria a pasta de destino se preciso, monta o PDF e devolve o caminho. Falhas viram `ReportGenerationError`.
+`PdfReportGenerator.generate(resultado, caminho)` creates the destination folder if needed, builds the PDF and returns the path. Failures become `ReportGenerationError`.
 
 ### `view/cli.py`
-`construir_parser()` define os argumentos; `run_cli(argv)` executa o fluxo, imprime o resumo e traduz cada exceção em um código de saída.
+`construir_parser()` defines the arguments; `run_cli(argv)` runs the flow, prints the summary and maps each exception to an exit code.
 
 ### `view/gui/app.py`
-Cria a `QApplication` e a janela principal, e grava erros em `logs/genpath_gui.log`.
+Creates the `QApplication` and main window, and logs errors to `logs/genpath_gui.log`.
 
 ### `view/gui/window.py` (View)
-- `DropZoneFrame`: área de arrastar e soltar, que emite o sinal `fileDropped`.
-- `AnalysisWorker`: executa a análise em uma `QThread` e devolve o resultado por sinais (`finished` / `failed`).
-- `GenPathMainWindow`: monta os três painéis, destaca bases inválidas enquanto se digita, desabilita a importação durante o processamento, limpa o resultado anterior quando há erro (para não exportar um laudo que não corresponde à entrada) e aplica os temas.
-- `_format_alignment`: divide o alinhamento em blocos, exibidos com fonte monoespaçada.
+- `DropZoneFrame`: drag-and-drop area that emits the `fileDropped` signal.
+- `AnalysisWorker`: runs the analysis in a `QThread` and returns the result through signals (`finished` / `failed`).
+- `GenPathMainWindow`: builds the three panels, highlights invalid bases as you type, disables import while processing, clears the previous result on error (so a report that does not match the input cannot be exported) and applies themes.
+- `_format_alignment`: splits the alignment into blocks shown in a monospaced font.
 
 ### `view/gui/controller.py` (Controller)
-`GenPathGuiController` liga a interface aos serviços: carrega a prévia do arquivo, executa o diagnóstico, mantém o histórico e exporta o PDF.
+`GenPathGuiController` connects the interface to the services: loads the file preview, runs the diagnosis, keeps the history and exports the PDF.
 
 ### `view/gui/model.py` (Model)
-`DiagnosticViewModel` (dados exibidos), `HistoryItem` (linha do histórico) e `confidence_color()` (cor do medidor).
+`DiagnosticViewModel` (data shown), `HistoryItem` (history row) and `confidence_color()` (meter color).
 
-## 8. Banco de referência
+## 8. Reference database
 
-O arquivo `data/reference.fasta` traz cinco entradas curtas (cerca de 260 bases): *Staphylococcus aureus*, *Klebsiella pneumoniae*, *Acinetobacter baumannii*, *Pseudomonas aeruginosa* e *Escherichia coli*.
+`data/reference.fasta` holds five short entries (about 260 bases): *Staphylococcus aureus*, *Klebsiella pneumoniae*, *Acinetobacter baumannii*, *Pseudomonas aeruginosa* and *Escherichia coli*.
 
-**São sequências ilustrativas, para demonstrar o funcionamento.** Não têm número de acesso nem procedência documentada e não devem ser usadas para identificar amostras reais. Para um uso sério, substitua-as por sequências completas e curadas de fontes como NCBI RefSeq (16S), SILVA ou EzBioCloud, respeitando a licença de cada uma.
+**These are illustrative sequences, to demonstrate how the program works.** They have no accession numbers or documented provenance and must not be used to identify real samples. For serious use, replace them with complete, curated sequences from sources such as NCBI RefSeq (16S), SILVA or EzBioCloud, respecting each license.
 
-Formato do cabeçalho (gênero e espécie são a 2ª e a 3ª palavras):
+Header format (genus and species are the 2nd and 3rd words):
 
 ```text
 >ref_006 Enterococcus faecalis 16S_rRNA
 AGAGTTTGATC...
 ```
 
-Para usar outro banco sem alterar o original:
+To use another database without changing the original:
 
 ```bash
-python main.py --input amostra.fasta --db meu_banco.fasta
+python main.py --input sample.fasta --db my_database.fasta
 ```
 
-Na interface gráfica é usado sempre `data/reference.fasta`.
+The graphical interface always uses `data/reference.fasta`.
 
-## 9. Testes
+## 9. Tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Cobrem: fragmento parcial sem penalidade nas pontas, gap interno reduzindo a identidade, identificação da amostra de exemplo, rejeição de sequência curta, cobertura baixa, empate entre espécies, leitura de FASTA colado, múltiplos registros, geração do PDF e códigos de saída da CLI. A interface gráfica não tem testes automatizados.
+They cover: a partial fragment with no end-gap penalty, an internal gap reducing identity, identification of the sample input, rejection of a short sequence, low coverage, a tie between species, reading pasted FASTA, multiple records, PDF generation and CLI exit codes. The graphical interface has no automated tests.
 
-### Geração dos executáveis
+### Building the executables
 
-O arquivo `.github/workflows/release.yml` usa o PyInstaller no GitHub Actions para gerar os quatro pacotes. Cada um é testado com `--selftest` (abre a janela, analisa a amostra e gera o PDF) antes de ser publicado. A publicação acontece quando há envio para a `main`; o número da versão vem de `__version__`, em `src/genpath/__init__.py`.
+`.github/workflows/release.yml` uses PyInstaller on GitHub Actions to build the four packages. Each one is tested with `--selftest` (opens the window, analyzes the sample and generates the PDF) before being published. It is run manually from the Actions tab; the version number comes from `__version__` in `src/genpath/__init__.py`.
 
 ---
 
-## 10. Limitações conhecidas
+## 10. Known limitations
 
-- Bases ambíguas da IUPAC (`N`, `R`, `Y` etc.), comuns em sequenciamento Sanger, são rejeitadas.
-- A fita complementar reversa não é testada: a sequência deve estar na mesma orientação das referências.
-- O alinhamento é feito contra cada referência, uma a uma; não escala para bancos com milhares de sequências (nesse caso, use BLAST ou VSEARCH).
-- O 16S rRNA não separa bem algumas espécies próximas (por exemplo, *Escherichia coli* e *Shigella*).
-- Os limiares de identidade, tamanho e cobertura são critérios práticos, sem validação estatística neste projeto.
-- O histórico não é salvo ao fechar o programa.
+- IUPAC ambiguity codes (`N`, `R`, `Y` etc.), common in Sanger sequencing, are rejected.
+- The reverse complement strand is not tried: the sequence must be in the same orientation as the references.
+- Alignment is done against each reference one at a time; it does not scale to databases with thousands of sequences (use BLAST or VSEARCH in that case).
+- 16S rRNA does not separate some close species well (for example, *Escherichia coli* and *Shigella*).
+- The identity, length and coverage thresholds are practical criteria, with no statistical validation in this project.
+- The history is not saved when the program closes.
 
-## 11. Solução de problemas
+## 11. Troubleshooting
 
-| Sintoma | Causa provável e solução |
+| Symptom | Likely cause and fix |
 |---|---|
-| `ModuleNotFoundError` | Ative o ambiente virtual e rode `pip install -r requirements.txt` |
-| PowerShell bloqueia a ativação | `Set-ExecutionPolicy -Scope Process RemoteSigned` e ative novamente |
-| "Bases inválidas encontradas" | Remova caracteres que não sejam `A`, `T`, `C`, `G` |
-| "Sequência curta demais" | Envie ao menos 100 bases |
-| "Há N sequências na entrada" | Separe o arquivo em uma sequência por vez |
-| Resultado inconclusivo | A espécie pode não estar no banco, ou a orientação/qualidade da leitura é inadequada |
-| Erro na interface | Consulte `logs/genpath_gui.log` |
+| `ModuleNotFoundError` | Activate the virtual environment and run `pip install -r requirements.txt` |
+| PowerShell blocks activation | `Set-ExecutionPolicy -Scope Process RemoteSigned` and activate again |
+| "Bases inválidas encontradas" (invalid bases) | Remove characters other than `A`, `T`, `C`, `G` |
+| "Sequência curta demais" (sequence too short) | Provide at least 100 bases |
+| "Há N sequências na entrada" (N sequences in input) | Split the file into one sequence at a time |
+| Inconclusive result | The species may not be in the database, or the read orientation/quality is inadequate |
+| Interface error | Check `logs/genpath_gui.log` |
 
 ---
 
-## Autor
+## Author
 
-**Evandro Santos** — desenvolvedor do GenPath.
+**Evandro Santos** — GenPath developer.
 
 © 2026 Evandro Santos.
 
-## Licença
+## License
 
-Copyright (c) 2026 Evandro Santos. Todos os direitos reservados. Veja as condições em [LICENSE](LICENSE).
+Copyright (c) 2026 Evandro Santos. All rights reserved. See the terms in [LICENSE](LICENSE).
 
-Os executáveis incluem o PyQt6, licenciado sob a GPL v3, e a redistribuição deles segue os termos dessa licença.
+Executables built from this version on include Qt for Python (PySide6), distributed under the LGPL v3. Those published earlier were built with PyQt6 and follow the GPL v3.
 
 </div>

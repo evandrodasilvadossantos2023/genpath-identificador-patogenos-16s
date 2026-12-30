@@ -1,13 +1,12 @@
 # GenPath - Desenvolvido por Evandro Santos
 import logging
 
-from PyQt6.QtCore import QObject, Qt, QThread, pyqtSignal
-from PyQt6.QtGui import QColor, QFontDatabase, QIcon, QTextCharFormat, QTextCursor
-from PyQt6.QtWidgets import (
+from PySide6.QtCore import QObject, Qt, QThread, Signal
+from PySide6.QtGui import QColor, QFontDatabase, QIcon, QTextCharFormat, QTextCursor
+from PySide6.QtWidgets import (
     QCheckBox,
     QFileDialog,
     QFrame,
-    QGridLayout,
     QGroupBox,
     QHBoxLayout,
     QLabel,
@@ -35,15 +34,13 @@ LOGGER = logging.getLogger(__name__)
 class DropZoneFrame(QFrame):
     """Área de arrastar e soltar arquivo para importação de sequência."""
 
-    fileDropped = pyqtSignal(str)
+    fileDropped = Signal(str)
 
     def __init__(self) -> None:
         super().__init__()
         self.setAcceptDrops(True)
         self.setFrameShape(QFrame.Shape.StyledPanel)
-        self.setStyleSheet(
-            "QFrame { border: 2px dashed #4A6FA5; border-radius: 8px; background-color: #F8FAFC; }"
-        )
+        self.setStyleSheet("QFrame { border: 2px dashed #4A6FA5; border-radius: 8px; background-color: #F8FAFC; }")
         layout = QVBoxLayout(self)
         self.label = QLabel("Arraste e solte o arquivo .fasta/.txt aqui")
         self.label.setStyleSheet("font-size: 13px; color: #1F3A5F; border: none;")
@@ -68,8 +65,8 @@ class DropZoneFrame(QFrame):
 class AnalysisWorker(QObject):
     """Worker em thread separada para manter GUI responsiva durante análise."""
 
-    finished = pyqtSignal(object)
-    failed = pyqtSignal(str)
+    finished = Signal(object)
+    failed = Signal(str)
 
     def __init__(self, controller: GenPathGuiController, sequence_text: str) -> None:
         super().__init__()
@@ -149,7 +146,9 @@ class GenPathMainWindow(QMainWindow):
 
         self.sequence_view = QTextEdit()
         self.sequence_view.setReadOnly(False)
-        self.sequence_view.setPlaceholderText("A sequência carregada será exibida aqui. Você também pode colar uma sequência manualmente.")
+        self.sequence_view.setPlaceholderText(
+            "A sequência carregada será exibida aqui. Você também pode colar uma sequência manualmente."
+        )
         self.sequence_view.textChanged.connect(self._on_sequence_text_changed)
 
         layout.addLayout(quick_actions)
@@ -280,9 +279,7 @@ class GenPathMainWindow(QMainWindow):
         meter_color = confidence_color(result.identity_percent)
         if result.classification.startswith("Inconclusivo"):
             meter_color = confidence_color(0.0)
-        self.identity_meter.setStyleSheet(
-            f"QProgressBar::chunk {{ background-color: {meter_color}; }}"
-        )
+        self.identity_meter.setStyleSheet(f"QProgressBar::chunk {{ background-color: {meter_color}; }}")
 
         self.alignment_view.setPlainText(
             _format_alignment(result.aligned_sample, result.match_line, result.aligned_reference)
@@ -316,9 +313,7 @@ class GenPathMainWindow(QMainWindow):
         if self._is_formatting_sequence:
             return
         sequence_text = "".join(self.sequence_view.toPlainText().split()).upper()
-        invalid_indexes = [
-            indice for indice, base in enumerate(sequence_text) if base not in {"A", "T", "C", "G"}
-        ]
+        invalid_indexes = [indice for indice, base in enumerate(sequence_text) if base not in {"A", "T", "C", "G"}]
         self._highlight_invalid_bases(invalid_indexes)
 
     def _highlight_invalid_bases(self, invalid_indexes: list[int]) -> None:
@@ -423,9 +418,9 @@ class GenPathMainWindow(QMainWindow):
 def _format_alignment(sample: str, matches: str, reference: str, width: int = 40) -> str:
     """Quebra o alinhamento completo em blocos de três linhas."""
     blocks = [
-        f"Amostra     {sample[i:i + width]}\n"
-        f"            {matches[i:i + width]}\n"
-        f"Referência  {reference[i:i + width]}"
+        f"Amostra     {sample[i : i + width]}\n"
+        f"            {matches[i : i + width]}\n"
+        f"Referência  {reference[i : i + width]}"
         for i in range(0, len(sample), width)
     ]
     return "\n\n".join(blocks)

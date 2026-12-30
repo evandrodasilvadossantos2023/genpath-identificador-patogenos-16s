@@ -39,8 +39,7 @@ class DiagnosisService:
         """Compara sequência do paciente com banco e retorna melhor correspondência."""
         if len(sequencia_paciente) < MIN_SEQUENCE_LENGTH:
             raise SequenceParsingError(
-                f"Sequência curta demais: {len(sequencia_paciente)} bases "
-                f"(mínimo: {MIN_SEQUENCE_LENGTH})."
+                f"Sequência curta demais: {len(sequencia_paciente)} bases (mínimo: {MIN_SEQUENCE_LENGTH})."
             )
 
         comparacoes: list[tuple[ReferenceSequence, AlignmentResult]] = [

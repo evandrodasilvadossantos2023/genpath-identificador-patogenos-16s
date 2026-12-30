@@ -1,7 +1,7 @@
 # GenPath - Desenvolvido por Evandro Santos
 import logging
 
-from PyQt6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication
 
 from genpath.paths import LOG_DIR
 from genpath.view.gui.window import GenPathMainWindow

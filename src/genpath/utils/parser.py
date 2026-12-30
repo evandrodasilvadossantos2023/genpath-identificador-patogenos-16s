@@ -23,9 +23,7 @@ def validar_sequencia_dna(sequencia: str) -> str:
     bases_validas = {"A", "T", "C", "G"}
     bases_invalidas = sorted(set(sequencia_limpa) - bases_validas)
     if bases_invalidas:
-        raise SequenceParsingError(
-            f"Bases inválidas encontradas: {', '.join(bases_invalidas)}"
-        )
+        raise SequenceParsingError(f"Bases inválidas encontradas: {', '.join(bases_invalidas)}")
     return sequencia_limpa
 
 
@@ -42,9 +40,7 @@ def extrair_sequencia(conteudo: str) -> str:
     if conteudo.startswith(">"):
         registros = list(SeqIO.parse(StringIO(conteudo), "fasta"))
         if len(registros) > 1:
-            raise SequenceParsingError(
-                f"Há {len(registros)} sequências na entrada; envie uma por vez."
-            )
+            raise SequenceParsingError(f"Há {len(registros)} sequências na entrada; envie uma por vez.")
         conteudo = str(registros[0].seq)
     return _normalizar_sequencia(conteudo)
 

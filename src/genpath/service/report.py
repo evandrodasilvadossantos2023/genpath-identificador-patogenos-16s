@@ -1,6 +1,6 @@
 # GenPath - Desenvolvido por Evandro Santos
-from pathlib import Path
 import hashlib
+from pathlib import Path
 
 from fpdf import FPDF
 

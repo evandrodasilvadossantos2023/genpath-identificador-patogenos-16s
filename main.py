@@ -11,7 +11,7 @@ def selftest() -> int:
     """Confere se um executável recém-gerado abre a janela, analisa a amostra e gera o PDF."""
     import tempfile
 
-    from PyQt6.QtWidgets import QApplication
+    from PySide6.QtWidgets import QApplication
 
     from genpath.paths import SAMPLE_INPUT
     from genpath.view.gui.window import GenPathMainWindow
