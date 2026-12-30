@@ -364,7 +364,7 @@ Cobrem: fragmento parcial sem penalidade nas pontas, gap interno reduzindo a ide
 
 ### Geração dos executáveis
 
-O arquivo `.github/workflows/release.yml` usa o PyInstaller no GitHub Actions para gerar os quatro pacotes. Cada um é testado com `--selftest` (abre a janela, analisa a amostra e gera o PDF) antes de ser publicado. A publicação é iniciada manualmente na aba Actions; o número da versão vem de `__version__`, em `src/genpath/__init__.py`.
+O arquivo `.github/workflows/release.yml` usa o PyInstaller no GitHub Actions para gerar os quatro pacotes. Cada um é testado com `--selftest` (abre a janela, analisa a amostra e gera o PDF) antes de ser publicado. A publicação ocorre quando a versão muda (ou manualmente na aba Actions); o número da versão vem de `__version__`, em `src/genpath/__init__.py`.
 
 ---
 

@@ -5,6 +5,6 @@ title: "GenPath - Identificador de Patógenos Bacterianos por 16S rRNA"
 abstract: "Identificação de patógenos bacterianos a partir de sequências do gene 16S rRNA, em Python. Uso acadêmico; não substitui diagnóstico laboratorial."
 authors: [{family-names: "Santos", given-names: "Evandro"}]
 license-url: "https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/blob/main/LICENSE"
-version: "1.0.0"
-date-released: "2026-12-28"
+version: "1.1.0"
+date-released: "2026-12-30"
 repository-code: "https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s"

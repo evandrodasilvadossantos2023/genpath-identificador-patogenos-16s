@@ -365,7 +365,7 @@ They cover: a partial fragment with no end-gap penalty, an internal gap reducing
 
 ### Building the executables
 
-`.github/workflows/release.yml` uses PyInstaller on GitHub Actions to build the four packages. Each one is tested with `--selftest` (opens the window, analyzes the sample and generates the PDF) before being published. It is run manually from the Actions tab; the version number comes from `__version__` in `src/genpath/__init__.py`.
+`.github/workflows/release.yml` uses PyInstaller on GitHub Actions to build the four packages. Each one is tested with `--selftest` (opens the window, analyzes the sample and generates the PDF) before being published. It runs when the version changes (or manually from the Actions tab); the version number comes from `__version__` in `src/genpath/__init__.py`.
 
 ---
 

@@ -2,7 +2,7 @@
 
 Versions follow the `vMAJOR.MINOR.PATCH` format.
 
-## Unreleased
+## v1.1.0 - 2026-12-30
 
 - Interface moved from PyQt6 (GPL v3) to Qt for Python / PySide6 (LGPL v3).
 - Automated tests on every push, `pyproject.toml` and Ruff checks.
