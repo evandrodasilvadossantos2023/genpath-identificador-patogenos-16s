@@ -2,7 +2,7 @@
 
 Versions follow the `vMAJOR.MINOR.PATCH` format.
 
-## Unreleased
+## v1.1.1 - 2026-12-30
 
 - License changed back to MIT.
 
