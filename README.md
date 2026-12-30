@@ -11,7 +11,7 @@
 [![Downloads](https://img.shields.io/github/downloads/evandrosantos-codes/genpath-identificador-patogenos-16s/total?label=downloads&color=2ea44f)](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/releases)
 [![fpdf2](https://img.shields.io/badge/fpdf2-B30B00?logo=adobeacrobatreader&logoColor=white)](https://py-pdf.github.io/fpdf2/)
 [![Last commit](https://img.shields.io/github/last-commit/evandrosantos-codes/genpath-identificador-patogenos-16s?label=updated)](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/commits/main)
-[![License: all rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](https://numpy.org)
 [![PySide6](https://img.shields.io/badge/PySide6-41CD52?logo=qt&logoColor=white)](https://doc.qt.io/qtforpython-6/)
 [![Python](https://img.shields.io/badge/Python%203.10%E2%80%933.13-3776AB?logo=python&logoColor=white)](https://www.python.org)
@@ -400,7 +400,7 @@ They cover: a partial fragment with no end-gap penalty, an internal gap reducing
 
 ## License
 
-Copyright (c) 2026 Evandro Santos. All rights reserved. See the terms in [LICENSE](LICENSE).
+[MIT](LICENSE) © 2026 Evandro Santos.
 
 Executables built from this version on include Qt for Python (PySide6), distributed under the LGPL v3. Those published earlier were built with PyQt6 and follow the GPL v3.
 
