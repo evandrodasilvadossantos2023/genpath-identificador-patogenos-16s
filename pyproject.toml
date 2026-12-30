@@ -1,6 +1,6 @@
 [project]
 name = "genpath"
-version = "1.1.0"
+version = "1.1.1"
 description = "Identificador de patógenos bacterianos por 16S rRNA"
 readme = "README.md"
 requires-python = ">=3.10"
