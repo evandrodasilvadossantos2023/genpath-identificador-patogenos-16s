@@ -2,7 +2,7 @@
 """Pacote principal do sistema GenPath."""
 
 __author__ = "Evandro Santos"
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 CREDITS = f"Desenvolvido por {__author__}"
 
 __all__ = [
