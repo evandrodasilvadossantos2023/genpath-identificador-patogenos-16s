@@ -8,7 +8,7 @@
 [![Downloads](https://img.shields.io/github/downloads/evandrosantos-codes/genpath-identificador-patogenos-16s/total?label=downloads&color=2ea44f)](https://github.com/evandrosantos-codes/genpath-identificador-patogenos-16s/releases)
 [![Finalidade acadêmica](https://img.shields.io/badge/finalidade-acad%C3%AAmica-6e7781)](#10-limitações-conhecidas)
 [![fpdf2](https://img.shields.io/badge/fpdf2-B30B00?logo=adobeacrobatreader&logoColor=white)](https://py-pdf.github.io/fpdf2/)
-[![Licença](https://img.shields.io/github/license/evandrosantos-codes/genpath-identificador-patogenos-16s?label=licen%C3%A7a)](LICENSE)
+[![Licença: direitos reservados](https://img.shields.io/badge/licen%C3%A7a-direitos%20reservados-lightgrey)](LICENSE)
 [![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)](https://numpy.org)
 [![PyQt6](https://img.shields.io/badge/PyQt6-41CD52?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt/)
 [![Python](https://img.shields.io/badge/Python%203.10%E2%80%933.13-3776AB?logo=python&logoColor=white)](https://www.python.org)
@@ -396,6 +396,8 @@ O arquivo `.github/workflows/release.yml` usa o PyInstaller no GitHub Actions pa
 
 ## Licença
 
-Código distribuído sob a [licença MIT](LICENSE). Os executáveis incluem o PyQt6, licenciado sob a GPL v3, e por isso a redistribuição deles também segue os termos da GPL v3.
+Copyright (c) 2026 Evandro Santos. Todos os direitos reservados. Veja as condições em [LICENSE](LICENSE).
+
+Os executáveis incluem o PyQt6, licenciado sob a GPL v3, e a redistribuição deles segue os termos dessa licença.
 
 </div>
